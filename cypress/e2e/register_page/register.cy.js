@@ -2,6 +2,9 @@
 import RegisterHelper from '../../support/actions/RegisterHelper';
 import RegisterAssertions from '../../support/assertions/RegisterAssertions';
 import LogoutHelper from '../../support/actions/LogoutHelper';
+import LoginHelper from '../../support/actions/LoginHelper';
+
+const loginHelper = new LoginHelper();
 const registerHelper = new RegisterHelper();
 const registerAssertions = new RegisterAssertions();
 const logoutHelper = new LogoutHelper();
@@ -44,19 +47,9 @@ it('REGISTER-01 - should register, logout, and login again with the same credent
   cy.visit('/login');
 
   cy.url().should('include', '/login');
+  // Step 6: Login using the same credentials
 
-  // Step 6: Login using the same registration credentials
-  cy.getByTestId('login-email-input')
-    .should('be.visible')
-    .type(uniqueEmail);
-
-  cy.getByTestId('login-password-input')
-    .should('be.visible')
-    .type(password);
-
-  cy.getByTestId('login-submit-button')
-    .should('be.visible')
-    .click();
+  loginHelper.login(uniqueEmail, password);
 
   // Step 7: Verify successful login
   cy.url().should('include', '/dashboard');
